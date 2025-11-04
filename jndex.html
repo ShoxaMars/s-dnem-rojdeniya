@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Днём Рождения, Мама!</title>
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="headline">С Днём Рождения, Мама!</h1>
+    <p class="date">Сегодня, <strong>5 ноября</strong>, Вам исполнилось <strong>47 лет</strong> 🎉</p>
+
+    <div class="card">
+      <div class="heart">💖</div>
+      <div class="text">
+        <p>Дорогая мама,</p>
+        <p>
+          От всего сердца поздравляю Вас с днём рождения!  
+          Спасибо за Вашу доброту, заботу и терпение.  
+          Вы — самый тёплый человек в моей жизни, и я безмерно горжусь тем, что я Ваш сын.
+        </p>
+        <p>
+          Пусть здоровье будет крепким, улыбка — частой,  
+          а каждый день — наполнен радостью, светом и любовью.
+        </p>
+        <p class="sign">С любовью, Ваш сын 💐</p>
+      </div>
+    </div>
+
+    <button id="confettiBtn">Праздновать!</button>
+    <footer>© 2025 — Сделано с любовью специально для Вас ❤️</footer>
+  </div>
+
+  <div id="confetti"></div>
+
+  <script>
+    const btn = document.getElementById('confettiBtn');
+    const root = document.getElementById('confetti');
+
+    btn.addEventListener('click', () => {
+      for (let i = 0; i < 100; i++) {
+        const conf = document.createElement('span');
+        conf.classList.add('conf');
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.backgroundColor = `hsl(${Math.random()*360},70%,60%)`;
+        conf.style.animationDuration = (2 + Math.random() * 3) + 's';
+        root.appendChild(conf);
+        setTimeout(() => conf.remove(), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
